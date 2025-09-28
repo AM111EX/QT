@@ -1,0 +1,55 @@
+{
+  "vehicles": {
+    "AB123CD": {
+      "brand": "ტოიოტა",
+      "model": "კორონა",
+      "vehicleType": "სამგზავრო",
+      "status": "მოქმედი",
+      "nextInspectionDate": "2025-12-15",
+      "lastInspectionDate": "2024-12-15",
+      "owner": "ჯონ დოუ",
+      "registrationDate": "2020-03-15"
+    },
+    "XY789ZZ": {
+      "brand": "BMW",
+      "model": "X5",
+      "vehicleType": "SUV", 
+      "status": "ვადაგასული",
+      "nextInspectionDate": "2024-11-20",
+      "lastInspectionDate": "2023-11-20",
+      "owner": "მარი სმითი",
+      "registrationDate": "2019-07-10"
+    },
+    "BC456EF": {
+      "brand": "მერსედეს",
+      "model": "C-Class",
+      "vehicleType": "სამგზავრო",
+      "status": "მალე ვადაგასული", 
+      "nextInspectionDate": "2025-01-10",
+      "lastInspectionDate": "2024-01-10",
+      "owner": "დავით გიორგაძე",
+      "registrationDate": "2021-12-05"
+    },
+    "GH123IJ": {
+      "brand": "ჰიუნდაი",
+      "model": "ელანტრა",
+      "vehicleType": "სედანი",
+      "status": "მოქმედი",
+      "nextInspectionDate": "2025-08-22",
+      "lastInspectionDate": "2024-08-22",
+      "owner": "ნინო მახარაძე",
+      "registrationDate": "2022-04-18"
+    },
+    "KL456MN": {
+      "brand": "კია",
+      "model": "სორენტო",
+      "vehicleType": "SUV",
+      "status": "მოქმედი",
+      "nextInspectionDate": "2025-06-30",
+      "lastInspectionDate": "2024-06-30",
+      "owner": "გიორგი ვაშაძე",
+      "registrationDate": "2021-09-12"
+    }
+  },
+  "lastUpdated": "2025-09-28T11:15:00Z"
+}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ფილიალები - QuickTest</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: url('3.jpg');
+            background-size: cover, cover;
+            background-position: center, center;
+            background-repeat: no-repeat, no-repeat;
+            background-attachment: fixed, fixed;
+            min-height: 100vh;
+            color: #333;
+            padding-bottom: 120px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 500;
+            margin: 30px 0 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 50px auto 30px auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .news-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .news-content {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .news-content h2 {
+            color: #333;
+            margin: 25px 0 15px 0;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .branch-info {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .branch-info h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .branch-info p {
+            margin: 8px 0;
+            font-size: 1.1rem;
+        }
+
+        .branch-info strong {
+            color: #667eea;
+        }
+
+        .final-message {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .final-message h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 0.2rem 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.2);
+            height: 35px;
+            line-height: 1;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-top: 0.3rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+        }
+
+        footer p {
+            font-size: 0.7rem;
+            margin: 0;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 1rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .main-container {
+                margin: 20px 10px;
+                padding: 20px;
+            }
+
+            .news-header h1 {
+                font-size: 2rem;
+            }
+
+            .branch-info {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">მთავარი</a></li>
+                <li><a href="about.html">ჩვენს შესახებ</a></li>
+                <li><a href="branches.html">ფილიალები</a></li>
+
+                <li><a href="news.html">სიახლეები</a></li>
+                <li><a href="live.html"><img src="kamera.png" alt="კამერა" style="width: 32px; height: 28px; vertical-align: middle;"></a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <a href="index.html" class="back-btn">← მთავარ გვერდზე დაბრუნება</a>
+        <div class="news-header">
+            <h1>ჩვენი ფილიალები</h1>
+        </div>
+
+        <div class="news-content">
+            <h2>🔸ჩვენი ფილიალების მისამართები და სამუშაო გრაფიკი:🔸</h2>
+            
+            <div class="branch-info">
+                <h3>🔸თბილისი:</h3>
+                <p>📍მისამართი: ჯორჯ ბალანჩინის ქ. N36</p>
+                <p><strong>სამუშაო გრაფიკი:</strong></p>
+                <p>⏰ორშაბათი-პარასკევი: 09:00 - 19:00</p>
+                <p>⏰შაბათი: 09:00 - 18:00</p>
+                <p>⏰კვირა: 09:00 - 15:00</p>
+            </div>
+
+            <div class="branch-info">
+                <h3>🔸რუსთავი:</h3>
+                <p>📍მისამართი: რუსთავის გზატკეცილი მე-19კმ (მიკრო ავტობუსების ბაზრობასთან)</p>
+                <p><strong>სამუშაო გრაფიკი:</strong></p>
+                <p>⏰ორშაბათი-პარასკევი: 09:00 - 19:00</p>
+                <p>⏰შაბათი: 09:00 - 17:00</p>
+                <p>⏰კვირა: 09:00 - 17:00</p>
+            </div>
+
+            <div class="branch-info">
+                <h3>🔸ქუთაისი:</h3>
+                <p>📍მისამართი: სოფ. ქვიტირი (ლუკოილის ბენზინგასამართი სადგურის მიმდებარედ), ქუთაისი</p>
+                <p><strong>სამუშაო გრაფიკი:</strong></p>
+                <p>⏰ორშაბათი-პარასკევი: 09:00 - 18:00</p>
+                <p>⏰შაბათი: 09:00 - 18:00</p>
+                <p>⏰კვირა: 09:00 - 15:00</p>
+            </div>
+
+            <div class="branch-info">
+                <h3>🔸ბათუმი:</h3>
+                <p>📍მისამართი: აეროპორტის გზატკეცილი N181, ბათუმი</p>
+                <p><strong>სამუშაო გრაფიკი:</strong></p>
+                <p>⏰ორშაბათი-პარასკევი: 09:00 - 18:00</p>
+                <p>⏰შაბათი: 09:00 - 18:00</p>
+                <p>⏰კვირა: 09:00 - 15:00</p>
+            </div>
+
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 QuickTest LTD - ყველა უფლება დაცულია</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/VehicleInspectionCentre" target="_blank" title="Facebook">📘</a>
+                <a href="https://www.instagram.com/quicktest.ge/" target="_blank" title="Instagram">📷</a>
+                <a href="https://www.linkedin.com/company/quicktestge/about/" target="_blank" title="LinkedIn">💼</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

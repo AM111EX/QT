@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>პირდაპირი ტრანსლაცია - QuickTest</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: url('3.jpg');
+            background-size: cover, cover;
+            background-position: center, center;
+            background-repeat: no-repeat, no-repeat;
+            background-attachment: fixed, fixed;
+            min-height: 100vh;
+            color: #333;
+            padding-bottom: 120px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .live-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .live-header h1 {
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .live-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+        }
+
+        .live-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .live-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .live-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .live-card h3 {
+            color: #19547b;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .live-card .status {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .live-card .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #87ceeb 0%, #6bb6ff 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .live-card .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .live-card .info {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .live-instructions {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .live-instructions h2 {
+            color: #19547b;
+            margin-bottom: 20px;
+        }
+
+        .live-instructions p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 0.2rem 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.2);
+            height: 35px;
+            line-height: 1;
+        }
+
+        footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-top: 0.3rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+        }
+
+        footer p {
+            font-size: 0.7rem;
+            margin: 0;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .live-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .main-container {
+                padding: 20px 15px;
+            }
+
+            .live-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .back-btn {
+            background: linear-gradient(45deg, #ffd89b, #19547b);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+
+            <ul class="nav-links">
+                <li><a href="index.html">მთავარი</a></li>
+                <li><a href="about.html">ჩვენს შესახებ</a></li>
+                <li><a href="branches.html">ფილიალები</a></li>
+
+                <li><a href="news.html">სიახლეები</a></li>
+                <li><a href="live.html"><img src="kamera.png" alt="კამერა" style="width: 32px; height: 28px; vertical-align: middle;"></a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <a href="index.html" class="back-btn">← მთავარ გვერდზე დაბრუნება</a>
+        <div class="live-header">
+            <h1>📺 პირდაპირი ტრანსლაცია</h1>
+            <p>იყავით ონლაინ და ნახეთ ტექნიკური ინსპექტირების პროცესი ყველა ჩვენს ფილიალში</p>
+        </div>
+
+        <div class="live-grid">
+            <div class="live-card">
+                <h3>🏙️ თბილისი</h3>
+                <div class="status">🔴 LIVE</div>
+
+                <a href="https://isys.ge/quicktest/tbilisi.html" class="btn">📺 ნახვა</a>
+            </div>
+
+            <div class="live-card">
+                <h3>🏙️ რუსთავი</h3>
+                <div class="status">🔴 LIVE</div>
+
+                <a href="https://isys.ge/quicktest/rustavi.html" class="btn">📺 ნახვა</a>
+            </div>
+
+            <div class="live-card">
+                <h3>🏙️ ბათუმი</h3>
+                <div class="status">🔴 LIVE</div>
+
+                <a href="https://isys.ge/quicktest/batumi.html" class="btn">📺 ნახვა</a>
+            </div>
+
+            <div class="live-card">
+                <h3>🏙️ ქუთაისი</h3>
+                <div class="status">🔴 LIVE</div>
+
+                <a href="https://isys.ge/quicktest/kutaisi.html" class="btn">📺 ნახვა</a>
+            </div>
+        </div>
+
+        <div class="live-instructions">
+            <h2>🎥 როგორ გამოვიყენოთ პირდაპირი ტრანსლაცია</h2>
+            <p>📌 <strong>რეალურ დროში ნახეთ:</strong> როგორ ხდება ტექნიკური ინსპექტირება ჩვენს ფილიალებში</p>
+            <p>⏱️ <strong>დაგეგმეთ ვიზიტი:</strong> შეამოწმეთ რიგის სიგრძე და აირჩიეთ ოპტიმალური დრო</p>
+            <p>🔍 <strong>გამჭვირვალობა:</strong> ნახეთ პროცესის ყველა ეტაპი და დარწმუნდით ჩვენს პროფესიონალიზმში</p>
+            <p>📱 <strong>მოხერხებულობა:</strong> ყველა სტრიმი ხელმისაწვდომია როგორც კომპიუტერზე, ასევე მობილურ მოწყობილობაზე</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 QuickTest LTD - ყველა უფლება დაცულია</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/VehicleInspectionCentre" target="_blank" title="Facebook">📘</a>
+                <a href="https://www.instagram.com/quicktest.ge/" target="_blank" title="Instagram">📷</a>
+                <a href="https://www.linkedin.com/company/quicktestge/about/" target="_blank" title="LinkedIn">💼</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
